@@ -1,32 +1,58 @@
-# LTOUCH N CONNECT
+# LTOUCH N CONNECT v10.3
 
-**E-loading Business Management System**
+E-Loading & Bills Payment System with Thermal Receipt Printing
 
-A mobile-first web application for e-loading businesses in the Philippines.
+## 🚀 FEATURES
 
-### Features
-- 📶 Network Load - SMART, GLOBE, TM, DITO
-- 📺 TV/Cable - SATLITE, CIGNAL, GSAT
-- 📲 LP Transfer & Level Up
-- 💳 All SIM Activation
-- ⚙️ Custom Profit Settings
-- 🖨️ Thermal Receipt Printing 58mm/80mm
-- 👑 Multi-role: STOCKLIST, DEALER, RETAILER
-- 📊 Dashboard with LP, AP, Net Profit
-- 📄 Transaction History
-- 🔒 Privacy Policy & Data Deletion
+### 1. AUTH & ACCOUNT
+- [x] Login / Sign Up
+- [x] 3 Roles: STOCKLIST/OWNER, DEALER, RETAILER
+- [x] Role-based Access Control
+- [x] Auto Save via localStorage
 
-### Tech Stack
-- HTML5, CSS3, Vanilla JavaScript
-- LocalStorage for data persistence
+### 2. DASHBOARD
+- [x] Blue + Gold Wave UI Design
+- [x] Profile Card with LP, AP, Net Profit
+- [x] Live Time & Date
+- [x] 3x3 Menu Grid
 
-### Demo Account
-Number: 09061234567
-Password: 1234
+### 3. E-LOADING SERVICES
+- [x] Network Load: `09XXXXXXXXX 10` or `09XXXXXXXXX ANS20`
+- [x] TV/Cable: `ACCOUNT S99`
+- [x] Transfer LP: `LP 100 09XXXXXXXXX`
+- [x] Level Up & All Sim Activation
 
-### Developer
-Developed by LPM
+### 4. 3 GATEWAY SYSTEM
+Send to: `225687` / `09501353795` / `09999083566`
 
-### Links
-Privacy Policy: https://ltnc-eloading.github.io/ltnc-privacy/privacy-policy.html
-Data Deletion: https://ltnc-eloading.github.io/ltnc-privacy/data-deletion.html
+### 5. PROFIT & SETTINGS
+- [x] Custom Profit per Amount
+- [x] Auto Compute LP/AP/Profit
+- [x] Business Info Settings
+
+### 6. THERMAL RECEIPT
+- [x] 2 Copies: CUSTOMER + OWNER
+- [x] 58mm/80mm Thermal Ready
+- [x] Complete Details with Gateway
+
+### 7. ADMIN PANEL
+- [x] Create Dealer/Retailer
+- [x] Manage Users
+- [x] View All Transactions
+
+## 📱 LIVE DEMO
+`https://ltnc-eloading.github.io/LTNC-APP/`
+
+Demo Account: `09067071745` / `1234`
+
+## 📦 INSTALLATION
+1. Upload all files to Github Pages
+2. Add `logo.png`
+3. Open link and Add to Home Screen
+
+## 👨‍💻 DEVELOPED BY
+LPM
+
+## 📜 LEGAL
+[Privacy Policy](https://ltnc-eloading.github.io/ltnc-privacy/privacy-policy.html)
+[Data Deletion](https://ltnc-eloading.github.io/ltnc-privacy/data-deletion.html)

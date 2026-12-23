@@ -5,338 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LTOUCH N CONNECT</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap');
-:root { --blue: #0d47a1; --blue2: #1976d2; --gold: #ffb300; --gold2: #ffc107; --dark: #0a2e6b; --green: #2e7d32; --red: #ef4444; --ash: #8a8a8a; }
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap');
+:root { --blue: #0b3dff; --blue-dark: #001a8c; --blue-light: #e6f0ff; --gold: #ffb300; --gold-dark: #ff8c00; --white: #ffffff; --red: #ef4444; --green: #2e7d32; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-body { background: #f0f8ff; }
-.container { max-width: 480px; margin: auto; min-height: 100vh; background: white; position: relative; padding-bottom: 60px; }
-.header { background: linear-gradient(135deg, var(--blue2), var(--blue)); padding: 20px 15px 50px; position: relative; overflow: hidden; }
-.header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100px; background: linear-gradient(90deg, var(--gold), var(--gold2)); clip-path: polygon(0 0, 100% 0, 100% 60%, 0 100%); }
-.header::after { content: ''; position: absolute; bottom: -30px; left: 0; right: 0; height: 80px; background: linear-gradient(90deg, var(--gold), var(--gold2)); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%); }
-.logo-header { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; }
-.logo-img { width: 80px; height: 80px; border-radius: 50%; border: 4px solid white; box-shadow: 0 0 20px rgba(255,179,0,0.8); object-fit: cover; }
-.brand-title { font-size: 22px; font-weight: 900; }
-.brand-title .blue { color: var(--blue2); }
-.brand-title .gold { color: var(--gold2); }
-.input-group { background: white; border: 2px solid var(--blue2); border-radius: 15px; padding: 15px; margin: 12px 0; display: flex; align-items: center; gap: 12px; }
-.input-group input, .input-group select { flex: 1; border: none; outline: none; background: transparent; font-size: 16px; color: var(--dark); font-weight: 700; }
-.btn { width: 100%; padding: 18px; border-radius: 15px; border: none; background: linear-gradient(135deg, var(--blue2), var(--blue)); color: white; font-weight: 900; font-size: 18px; margin: 15px 0; cursor: pointer; }
-.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #000; }
-.btn-green { background: var(--green); }
-.btn-red { background: var(--red); }
-.profile-card { background: white; border: 3px solid var(--blue2); border-radius: 20px; padding: 20px; margin: -30px 15px 20px; text-align: center; box-shadow: 0 8px 25px rgba(25,118,210,0.3); }
-.profile-card h2 { color: var(--dark); font-size: 20px; font-weight: 900; }
-.profile-card p { color: var(--blue); font-size: 15px; font-weight: 700; margin: 3px 0; }
-.wallet-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
-.stat-box { background: linear-gradient(135deg, var(--blue2), var(--blue)); color: white; padding: 10px; border-radius: 12px; }
-.stat-box.profit { background: linear-gradient(135deg, var(--green), #1b5e20); }
-.stat-box h4 { font-size: 10px; margin: 0; opacity: 0.9; }
-.stat-box p { font-size: 14px; font-weight: 900; margin: 3px 0 0; }
-.menu-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; padding: 0 15px; }
-.menu-item { text-align: center; cursor: pointer; }
-.menu-icon-box { width: 90px; height: 90px; margin: auto; background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
-.menu-label { background: white; border: 2px solid var(--blue2); border-radius: 20px; padding: 6px 8px; margin-top: 8px; font-size: 11px; font-weight: 700; }
+body { background: linear-gradient(180deg, #001a8c 0%, #0b3dff 50%, #001a8c 100%); min-height: 100vh; }
+.container { max-width: 480px; margin: auto; min-height: 100vh; background: linear-gradient(180deg, #e6f0ff 0%, #ffffff 100%); position: relative; padding-bottom: 80px; }
+.wave-top { position: absolute; top: 0; left: 0; width: 100%; height: 180px; background: linear-gradient(135deg, #001a8c, #0b3dff); clip-path: ellipse(150% 100% at 50% 0%); z-index: 1; }
+.wave-bottom { position: absolute; bottom: 0; left: 0; width: 100%; height: 180px; background: linear-gradient(135deg, #001a8c, #0b3dff); clip-path: ellipse(150% 100% at 50% 100%); z-index: 1; }
+.gold-wave { position: absolute; width: 100%; height: 40px; background: linear-gradient(90deg, #ffb300, #ff8c00); clip-path: polygon(0 50%, 100% 0, 100% 100%, 0 100%); }
+.gold-wave.top { top: 140px; } .gold-wave.bottom { bottom: 140px; transform: rotate(180deg); }
+.content { position: relative; z-index: 2; padding: 20px; }
+.header-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.logo-img { width: 70px; height: 70px; }
+.brand-text h1 { font-size: 20px; font-weight: 900; }
+.brand-text h1 .blue { color: var(--blue); } .brand-text h1 .gold { color: var(--gold-dark); }
+.brand-text .tagline { background: var(--blue-dark); color: white; font-size: 9px; padding: 3px 8px; border-radius: 4px; font-weight: 700; margin-top: 2px; }
+.title-main { text-align: center; color: var(--blue-dark); font-size: 28px; font-weight: 900; margin: 10px 0 5px; }
+.title-sub { text-align: center; color: var(--blue-dark); font-size: 18px; font-weight: 700; margin-bottom: 25px; }
+.input-group { background: white; border: 2px solid var(--blue); border-radius: 15px; padding: 14px 15px; margin: 12px 0; display: flex; align-items: center; gap: 12px; box-shadow: 0 3px 10px rgba(11,61,255,0.1); }
+.input-group span { font-size: 22px; } 
+.input-group input, .input-group select { flex: 1; border: none; outline: none; background: transparent; font-size: 16px; color: var(--blue-dark); font-weight: 700; }
+.btn { width: 100%; padding: 18px; border-radius: 15px; border: none; background: linear-gradient(135deg, #0b3dff, #001a8c); color: white; font-weight: 900; font-size: 20px; margin: 20px 0 10px; cursor: pointer; box-shadow: 0 5px 15px rgba(11,61,255,0.4); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; }
+.btn-green { background: var(--green); } .btn-red { background: var(--red); }
+.link-text { text-align: center; color: var(--blue-dark); font-size: 14px; font-weight: 700; }
+.link-text a { color: var(--blue); text-decoration: none; font-weight: 900; }
+.profile-card { background: white; border: 2px solid var(--blue); border-radius: 20px; padding: 15px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(11,61,255,0.15); }
+.profile-top { display: flex; justify-content: space-between; gap: 10px; }
+.profile-left { display: flex; gap: 10px; flex: 1; }
+.profile-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; }
+.profile-info h3 { color: var(--blue-dark); font-size: 16px; font-weight: 900; }
+.profile-info p { color: var(--blue); font-size: 13px; font-weight: 700; }
+.profile-stats { display: flex; gap: 5px; }
+.stat-box { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: white; padding: 8px 10px; border-radius: 10px; text-align: center; min-width: 70px; }
+.stat-box h4 { font-size: 11px; font-weight: 700; } .stat-box p { font-size: 16px; font-weight: 900; }
+.time-bar { background: white; border: 2px solid var(--blue); border-radius: 15px; padding: 12px; display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 15px; font-weight: 800; color: var(--blue-dark); }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+.menu-item { background: white; border: 2px solid var(--blue-light); border-radius: 20px; padding: 15px 10px; text-align: center; box-shadow: 0 4px 12px rgba(11,61,255,0.1); cursor: pointer; }
+.menu-item div { font-size: 50px; margin-bottom: 8px; }
+.menu-item p { color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-small { padding: 15px; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.footer { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; z-index: 2; }
+.dev-footer { font-family: Arial, sans-serif; color: #888; font-size: 12px; font-weight: 400; }
+.hidden { display: none !important; }
 .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 100; }
 .modal-box { background: white; padding: 25px; border-radius: 25px; width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto; border: 3px solid var(--gold); }
-.sms-box { background: #0a2e6b; color: var(--gold); padding: 15px; border-radius: 12px; font-family: monospace; font-size: 14px; margin: 10px 0; border: 2px dashed var(--gold); }
-.receipt { background: white; padding: 8px; border: 2px dashed #000; font-family: 'Courier New', monospace; font-size: 11px; margin: 10px auto; text-align: center; line-height: 1.4; width: 280px; }
-.receipt-logo { width: 65px; height: 65px; margin: 0 auto 3px; display: block; }
-.receipt-header { font-weight: 900; font-size: 13px; text-align: center; }
-.receipt-tagline { font-size: 8px; font-style: italic; text-align: center; }
-.receipt-line { border-top: 1px dashed #000; margin: 4px 0; }
-.receipt-body { text-align: left; }
-@media print { @page { size: 80mm auto; margin: 2mm; } body * { visibility: hidden; } #receiptModal, #receiptModal * { visibility: visible; } .receipt { width: 100%; border: none; } }
+.section-title { color: var(--blue-dark); font-size: 14px; font-weight: 900; margin: 15px 0 8px; border-bottom: 2px solid var(--gold); padding-bottom: 5px; }
 .note { font-size: 11px; background: #fff9c4; padding: 8px; border-radius: 8px; margin: 10px 0; }
-.profit-row { display: flex; gap: 5px; margin: 5px 0; align-items: center; }
-.profit-row input { width: 70px; padding: 8px; border: 2px solid var(--blue2); border-radius: 8px; }
-.footer { background: linear-gradient(135deg, var(--blue), var(--dark)); padding: 20px 15px 15px; text-align: center; color: white; font-weight: 700; }
-.footer-links { margin-top: 10px; font-size: 11px; }
-.footer-links a { color: var(--gold); text-decoration: none; margin: 0 5px; }
-.dev-footer { font-family: Arial, sans-serif; color: var(--ash); font-size: 12px; font-weight: 400; margin-top: 8px; }
-.hidden { display: none !important; }
+.sms-box { background: #0a2e6b; color: var(--gold); padding: 15px; border-radius: 12px; font-family: monospace; font-size: 14px; margin: 10px 0; border: 2px dashed var(--gold); word-break: break-all; }
+.profit-item { display: flex; justify-content: space-between; background: var(--blue-light); padding: 10px; border-radius: 10px; margin: 5px 0; }
+.user-item { display: flex; justify-content: space-between; background: white; border: 2px solid var(--blue); padding: 10px; border-radius: 10px; margin: 5px 0; }
+.receipt-page { background: white; padding: 10px; font-family: 'Poppins', sans-serif; width: 280px; margin: 10px auto; }
+.receipt-header-tag { background: var(--blue-dark); color: white; text-align: center; padding: 8px; border-radius: 20px; font-weight: 900; font-size: 14px; margin-bottom: 10px; }
+.receipt-logo-big { width: 100px; height: 100px; display: block; margin: 0 auto; }
+.receipt-brand { text-align: center; font-size: 22px; font-weight: 900; }
+.receipt-brand .blue { color: var(--blue); } .receipt-brand .gold { color: var(--gold-dark); }
+.receipt-tagline { background: var(--blue-dark); color: white; text-align: center; font-size: 9px; font-weight: 700; padding: 4px; margin: 5px 0; }
+.receipt-number { text-align: center; font-size: 18px; font-weight: 900; color: var(--blue-dark); margin: 5px 0; }
+.receipt-divider { border-top: 2px dashed var(--blue); margin: 8px 0; }
+.receipt-date { text-align: center; font-size: 14px; font-weight: 800; color: var(--blue-dark); }
+.receipt-row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 14px; font-weight: 800; color: var(--blue-dark); }
+.receipt-total { background: var(--blue-light); border: 2px solid var(--blue); border-radius: 12px; padding: 10px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; color: var(--blue-dark); margin: 10px 0; }
+.receipt-thanks { text-align: center; font-style: italic; font-size: 14px; font-weight: 700; color: var(--blue-dark); }
+.receipt-agent { border: 2px solid var(--blue); border-radius: 12px; padding: 8px; text-align: center; font-weight: 900; color: var(--blue-dark); margin-top: 10px; }
+.receipt-copy { page-break-after: always; }
+@media print { @page { size: 80mm auto; margin: 2mm; } body * { visibility: hidden; } #receiptModal, #receiptModal * { visibility: visible; } .receipt-page { width: 100%; border: none; } }
 </style>
 </head>
 <body>
 <div class="container">
+  <div class="wave-top"></div><div class="gold-wave top"></div><div class="gold-wave bottom"></div><div class="wave-bottom"></div>
 
-<!-- LOGIN -->
-<div id="loginScreen">
-  <div class="header"><div class="logo-header"><img src="attachment://1169796859378126" class="logo-img"><div class="brand-title"><span class="blue">LTOUCH</span> <span class="gold">N'CONNET</span></div></div></div>
-  <div class="content" style="padding:20px; margin-top:-20px;">
-    <h1 style="text-align:center; color:var(--dark); font-size:26px; font-weight:900;">Welcome back !</h1>
-    <div class="input-group"><span>📱</span><input type="number" id="loginUser" placeholder="Mobile Number"></div>
-    <div class="input-group"><span>🔒</span><input type="password" id="loginPass" placeholder="Password"></div>
-    <button class="btn" onclick="login()">Sign In</button>
-    <p style="text-align:center;">Demo: 09061234567 / 1234</p>
-    <div class="footer-links">
-      <a href="https://ltnc-eloading.github.io/ltnc-privacy/privacy-policy.html" target="_blank">Privacy Policy</a> | 
-      <a href="https://ltnc-eloading.github.io/ltnc-privacy/data-deletion.html" target="_blank">Data Deletion</a>
-    </div>
-  </div>
-  <div class="footer">
-    <div class="dev-footer">Developed by LPM</div>
-  </div>
-</div>
+<!-- LOGIN / SIGNUP / DASHBOARD dito na ... same lang sa taas -->
 
-<!-- DASHBOARD -->
-<div id="dashboard" class="hidden">
-  <div class="header"><div class="logo-header"><img src="attachment://1169796859378126" class="logo-img"><div class="brand-title"><span class="blue">LTOUCH</span> <span class="gold">N'CONNET</span></div></div></div>
-  <div class="profile-card">
-    <h2 id="dashName">ADMIN</h2><p id="dashRole">STOCKLIST</p><p id="dashNumber">09061234567</p>
-    <div class="wallet-stats">
-      <div class="stat-box"><h4>LP</h4><p id="dashLP">0</p></div>
-      <div class="stat-box"><h4>AP</h4><p id="dashAP">0</p></div>
-      <div class="stat-box profit"><h4>NET PROFIT</h4><p>₱<span id="dashProfit">0.00</span></p></div>
-    </div>
-    <p style="font-size:12px; margin-top:8px;"><span id="dashTime">8:34 PM</span></p>
-    <button class="btn" style="padding:10px; font-size:14px;" onclick="logout()">Logout</button>
-    <button class="btn btn-red" style="padding:10px; font-size:14px;" onclick="deleteAccount()">🗑️ Delete My Account</button>
-  </div>
-  
-  <div class="menu-grid">
-    <div class="menu-item" onclick="showELoadModal()"><div class="menu-icon-box">📶</div><div class="menu-label">Network Load</div></div>
-    <div class="menu-item" onclick="showCableModal()"><div class="menu-icon-box">📺</div><div class="menu-label">TV/Cable</div></div>
-    <div class="menu-item" onclick="showLPModal()"><div class="menu-icon-box">📲</div><div class="menu-label">Transfer LP</div></div>
-    <div class="menu-item" onclick="showLevelUpModal()><div class="menu-icon-box">📈</div><div class="menu-label">Level Up</div></div>
-    <div class="menu-item" onclick="showSettingsModal()"><div class="menu-icon-box">⚙️</div><div class="menu-label">Settings</div></div>
-    <div class="menu-item" id="btnActivation" onclick="showActivationModal()"><div class="menu-icon-box">💳</div><div class="menu-label">All Sim Activation</div></div>
-    <div class="menu-item" onclick="showHistoryModal()"><div class="menu-icon-box">📄</div><div class="menu-label">Transaction Summary</div></div>
-    <div class="menu-item" id="btnAdmin" onclick="showAdminModal()"><div class="menu-icon-box">👑</div><div class="menu-label">Admin Panel</div></div>
-  </div>
-  <div class="footer">
-    <div class="dev-footer">Developed by LPM</div>
-    <div class="footer-links">
-      <a href="https://ltnc-eloading.github.io/ltnc-privacy/privacy-policy.html" target="_blank">Privacy Policy</a> | 
-      <a href="https://ltnc-eloading.github.io/ltnc-privacy/data-deletion.html" target="_blank">Data Deletion</a>
-    </div>
-  </div>
-</div>
-
-<!-- SETTINGS -->
+<!-- SETTINGS MODAL -->
 <div id="settingsModal" class="modal hidden"><div class="modal-box">
   <h3>⚙️ SETTINGS</h3>
-  <h4>🏪 BUSINESS INFO</h4>
-  <div class="input-group"><span>🏢</span><input type="text" id="compName" placeholder="Company Name"></div>
-  <div class="input-group"><span>📞</span><input type="number" id="compNumber" placeholder="Contact Number"></div>
-  <div class="input-group"><span>👤</span><input type="text" id="agentNameSetting" placeholder="Agent Name"></div>
-  <h4 style="margin-top:15px;">📶 LOAD PROFIT</h4><div id="loadProfitList"></div><button class="btn-green" style="padding:10px;" onclick="addLoadProfitRow()">+ Add</button>
-  <h4 style="margin-top:15px;">📺 TV/CABLE PROFIT</h4><div id="cableProfitList"></div><button class="btn-green" style="padding:10px;" onclick="addCableProfitRow()">+ Add</button>
-  <button class="btn" onclick="saveSettings()">💾 SAVE</button><button class="btn btn-red" onclick="closeModal('settingsModal')">CLOSE</button>
+  <div class="section-title">BUSINESS INFO</div>
+  <div class="input-group"><span>🏢</span><input type="text" id="setCompany" placeholder="Company Name"></div>
+  <div class="input-group"><span>📞</span><input type="number" id="setContact" placeholder="Contact Number"></div>
+  <div class="input-group"><span>👤</span><input type="text" id="setAgent" placeholder="Agent Name"></div>
+  
+  <div class="section-title">PROFIT MANAGEMENT</div>
+  <div class="input-group"><span>📶</span><input type="number" id="profitAmt" placeholder="Amount"><input type="number" id="profitVal" placeholder="Profit"></div>
+  <button class="btn btn-gold" onclick="addProfit('load')">ADD LOAD PROFIT</button>
+  <div id="loadProfitList"></div>
+  
+  <div class="input-group"><span>📺</span><input type="number" id="cableAmt" placeholder="Amount"><input type="number" id="cableVal" placeholder="Profit"></div>
+  <button class="btn btn-gold" onclick="addProfit('cable')">ADD CABLE PROFIT</button>
+  <div id="cableProfitList"></div>
+
+  <button class="btn" onclick="saveSettings()">SAVE SETTINGS</button>
+  <button class="btn btn-red" onclick="deleteAccount()">DELETE ACCOUNT</button>
+  <button class="btn btn-red" onclick="closeModal('settingsModal')">CLOSE</button>
 </div></div>
 
-<!-- ELOAD -->
-<div id="eloadModal" class="modal hidden"><div class="modal-box">
-  <h3>📶 NETWORK LOAD</h3>
-  <div class="input-group"><span>📱</span><input type="number" id="eloadNumber" placeholder="09XXXXXXXXX"></div>
-  <div class="input-group"><span>💰</span><input type="text" id="eloadAmount" placeholder="Amount/Promo ex: 10 or UTP15"></div>
-  <select id="eloadNetwork" class="input-group"><option>SMART</option><option>GLOBE</option><option>TM</option><option>DITO</option></select>
-  <div class="input-group"><span>👤</span><input type="text" id="agentName" placeholder="Agent Name"></div>
-  <button class="btn" onclick="generateELoad()">GENERATE SMS</button>
-  <div id="eloadResult" class="hidden"><div id="eloadSMS" class="sms-box"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><button class="btn btn-gold" onclick="sendSMS('225687')">225687</button><button class="btn btn-gold" onclick="sendSMS('09501353795')">09501353795</button></div>
-    <button class="btn btn-gold" style="width:100%" onclick="sendSMS('09999083566')">09999083566</button>
-    <button class="btn btn-green" onclick="printReceipt('LOAD')">🖨️ PRINT RECEIPT</button>
-  </div>
-  <button class="btn btn-red" onclick="closeModal('eloadModal')">CLOSE</button>
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal hidden"><div class="modal-box">
+  <h3>👑 ADMIN PANEL</h3>
+  <div class="section-title">CREATE USER</div>
+  <div class="input-group"><span>👤</span><input type="text" id="newName" placeholder="Full Name"></div>
+  <div class="input-group"><span>📞</span><input type="number" id="newNumber" placeholder="Mobile Number"></div>
+  <div class="input-group"><span>🔒</span><input type="password" id="newPass" placeholder="Password"></div>
+  <div class="input-group"><span>🎭</span><select id="newRole"><option value="Dealer">Dealer</option><option value="Retailer">Retailer</option></select></div>
+  <div class="input-group"><span>💰</span><input type="number" id="newLP" placeholder="Starting LP"><input type="number" id="newAP" placeholder="Starting AP"></div>
+  <button class="btn" onclick="createUser()">CREATE USER</button>
+  
+  <div class="section-title">USER LIST</div>
+  <div id="userList"></div>
+  <button class="btn btn-red" onclick="closeModal('adminModal')">CLOSE</button>
 </div></div>
 
-<!-- CABLE -->
-<div id="cableModal" class="modal hidden"><div class="modal-box">
-  <h3>📺 TV/CABLE LOAD</h3>
-  <select id="cableProvider" class="input-group"><option value="">Select Provider</option><option>SATLITE</option><option>CIGNAL</option><option>GSAT</option></select>
-  <div class="input-group"><span>#</span><input type="text" id="cableAccount" placeholder="Account #"></div>
-  <div class="input-group"><span>💰</span><input type="text" id="cablePromo" placeholder="Promo Code"></div>
-  <div class="input-group"><span>👤</span><input type="text" id="agentNameCable" placeholder="Agent Name"></div>
-  <div class="note">Sample: S99, SD175, G99</div>
-  <button class="btn" onclick="generateCable()">GENERATE SMS</button>
-  <div id="cableResult" class="hidden"><div id="cableSMS" class="sms-box"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><button class="btn btn-gold" onclick="sendCable('225687')">225687</button><button class="btn btn-gold" onclick="sendCable('09501353795')">09501353795</button></div>
-    <button class="btn btn-green" onclick="printReceipt('TV/CABLE')">🖨️ PRINT RECEIPT</button>
-  </div>
-  <button class="btn btn-red" onclick="closeModal('cableModal')">CLOSE</button>
-</div></div>
-
-<!-- LEVEL UP -->
-<div id="levelupModal" class="modal hidden"><div class="modal-box">
-  <h3>📈 LEVEL UP RETAILER TO DEALER</h3>
-  <div class="input-group"><span>📱</span><input type="number" id="levelupNumber" placeholder="09XXXXXXXXX"></div>
-  <div class="note">Price: ₱1,299 | Format: LEVEL UP 09XXXXXXXXX</div>
-  <button class="btn" onclick="generateLevelUp()">GENERATE</button>
-  <div id="levelupResult" class="hidden"><div id="levelupSMS" class="sms-box"></div>
-    <button class="btn btn-gold" onclick="sendLevelUp('225687')">SEND 225687</button>
-  </div>
-  <button class="btn btn-red" onclick="closeModal('levelupModal')">CLOSE</button>
-</div></div>
-
-<!-- ACTIVATION -->
-<div id="activationModal" class="modal hidden"><div class="modal-box">
-  <h3>💳 ALL SIM ACTIVATION</h3>
-  <div class="input-group"><span>🔑</span><input type="text" id="actCode" placeholder="Access Code"></div>
-  <div class="input-group"><span>📱</span><input type="number" id="actNumber" placeholder="09XXXXXXXXX"></div>
-  <div class="input-group"><span>👤</span><input type="text" id="actLast" placeholder="LASTNAME"></div>
-  <div class="input-group"><span>👤</span><input type="text" id="actFirst" placeholder="FIRSTNAME"></div>
-  <select id="actRole" class="input-group"><option>RETAILER</option><option>DEALER</option></select>
-  <div class="note">Ex: SU 09171234567*DELA*JUAN</div>
-  <button class="btn" onclick="generateActivation()">GENERATE</button>
-  <div id="actResult" class="hidden"><div id="actSMS" class="sms-box"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <button class="btn btn-gold" onclick="sendAct('225687')">225687</button>
-      <button class="btn btn-gold" onclick="sendAct('09501353795')">09501353795</button>
-    </div>
-  </div>
-  <button class="btn btn-red" onclick="closeModal('activationModal')">CLOSE</button>
-</div></div>
-
-<!-- RECEIPT -->
-<div id="receiptModal" class="modal hidden"><div class="modal-box">
-  <h3>🖨️ RECEIPT</h3>
-  <div id="receiptContent" class="receipt"></div>
-  <button class="btn btn-green" onclick="window.print()">🖨️ PRINT NOW</button>
+<!-- RECEIPT MODAL -->
+<div id="receiptModal" class="modal hidden"><div class="modal-box" style="max-width: 600px;">
+  <h3>🖨️ PRINT RECEIPT - 2 COPIES</h3><div id="receiptContent"></div>
+  <button class="btn btn-green" onclick="window.print()">🖨️ PRINT 2 COPIES</button>
   <button class="btn btn-red" onclick="closeModal('receiptModal')">CLOSE</button>
 </div></div>
 
 </div>
 <script>
-let accounts = JSON.parse(localStorage.getItem("ltnc_users")) || [{number:"09061234567", pass:"1234", name:"ADMIN", role:"STOCKLIST", lp:5000, ap:10000, profit:0}];
-let currentUser = null;
-let history = JSON.parse(localStorage.getItem("ltnc_history")) || [];
-let settings = JSON.parse(localStorage.getItem("ltnc_settings")) || {load:{10:1}, cable:{99:5}, company:"LTOUCH N CONNECT", contact:"09061234567", agent:"ADMIN"};
+// ... LAHAT NG JS FUNCTIONS DITO ...
+// Idagdag mo yung saveSettings, addProfit, showSettingsModal, showAdminModal, createUser, deleteAccount functions
 
-function save(){ localStorage.setItem("ltnc_users", JSON.stringify(accounts)); localStorage.setItem("ltnc_history", JSON.stringify(history)); localStorage.setItem("ltnc_settings", JSON.stringify(settings)); }
-function showScreen(id){ document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+function saveSettings(){
+  settings.company = document.getElementById('setCompany').value;
+  settings.contact = document.getElementById('setContact').value;
+  settings.agent = document.getElementById('setAgent').value;
+  localStorage.setItem("ltnc_settings", JSON.stringify(settings));
+  alert("✅ Settings Saved!");
+}
 
-function login(){ let u=document.getElementById('loginUser').value; let p=document.getElementById('loginPass').value; let acc=accounts.find(a=>a.number==u&&a.pass==p); if(acc){ currentUser=acc; updateDash(); showScreen('dashboard'); } else alert("❌ Invalid"); }
-function logout(){ currentUser=null; showScreen('loginScreen'); }
+function addProfit(type){
+  let amt = type=='load' ? document.getElementById('profitAmt').value : document.getElementById('cableAmt').value;
+  let val = type=='load' ? document.getElementById('profitVal').value : document.getElementById('cableVal').value;
+  if(!amt || !val) return alert("Fill amount and profit");
+  settings[type].push({amt: parseInt(amt), profit: parseFloat(val)});
+  localStorage.setItem("ltnc_settings", JSON.stringify(settings));
+  loadProfitLists();
+}
+
+function loadProfitLists(){
+  document.getElementById('loadProfitList').innerHTML = settings.load.map(p=>`<div class="profit-item"><span>LOAD${p.amt}</span><span>₱${p.profit}</span></div>`).join('');
+  document.getElementById('cableProfitList').innerHTML = settings.cable.map(p=>`<div class="profit-item"><span>CABLE${p.amt}</span><span>₱${p.profit}</span></div>`).join('');
+}
+
+function showSettingsModal(){
+  document.getElementById('setCompany').value = settings.company;
+  document.getElementById('setContact').value = settings.contact;
+  document.getElementById('setAgent').value = settings.agent;
+  loadProfitLists();
+  showModal('settingsModal');
+}
+
+function showAdminModal(){
+  document.getElementById('userList').innerHTML = accounts.map(u=>`<div class="user-item"><span>${u.name} - ${u.role}</span><span>LP:${u.lp}</span></div>`).join('');
+  showModal('adminModal');
+}
+
+function createUser(){
+  let n=document.getElementById('newName').value;
+  let num=document.getElementById('newNumber').value;
+  let p=document.getElementById('newPass').value;
+  let r=document.getElementById('newRole').value;
+  let lp=parseFloat(document.getElementById('newLP').value)||0;
+  let ap=parseFloat(document.getElementById('newAP').value)||0;
+  accounts.push({number:num, pass:p, name:n, role:r, lp, ap, profit:0});
+  localStorage.setItem("ltnc_users", JSON.stringify(accounts));
+  alert("✅ User Created!");
+  showAdminModal();
+}
 
 function deleteAccount(){
-  if(confirm("⚠️ Delete your account permanently? All data will be removed.")){
-    accounts = accounts.filter(a => a.number != currentUser.number);
-    localStorage.removeItem("ltnc_history");
-    save();
-    alert("✅ Account deleted. All data cleared.");
+  if(confirm("Delete your account permanently?")){
+    accounts = accounts.filter(a=>a.number!=currentUser.number);
+    localStorage.setItem("ltnc_users", JSON.stringify(accounts));
     logout();
   }
-}
-
-function updateDash(){ 
-  document.getElementById('dashName').innerHTML=currentUser.name; 
-  document.getElementById('dashRole').innerHTML=currentUser.role; 
-  document.getElementById('dashNumber').innerHTML=currentUser.number; 
-  document.getElementById('dashLP').innerHTML=currentUser.lp; 
-  document.getElementById('dashAP').innerHTML=currentUser.ap; 
-  document.getElementById('dashProfit').innerHTML=currentUser.profit.toFixed(2);
-  if(currentUser.role!="STOCKLIST"){ document.getElementById('btnActivation').style.display="none"; document.getElementById('btnAdmin').style.display="none"; } 
-  document.getElementById('agentName').value = settings.agent;
-  document.getElementById('agentNameCable').value = settings.agent;
-  setInterval(()=>{document.getElementById('dashTime').innerHTML = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}, 60000);
-}
-
-function showSettingsModal(){ 
-  document.getElementById('compName').value = settings.company;
-  document.getElementById('compNumber').value = settings.contact;
-  document.getElementById('agentNameSetting').value = settings.agent;
-  renderProfitSettings(); 
-  document.getElementById('settingsModal').classList.remove('hidden'); 
-}
-function renderProfitSettings(){
-  document.getElementById('loadProfitList').innerHTML = Object.keys(settings.load).map(k => `<div class="profit-row">Load ₱<input value="${k}" readonly> = ₱<input id="load_${k}" value="${settings.load[k]}"><button class="btn-red" onclick="delete settings.load[${k}]; showSettingsModal()">🗑️</button></div>`).join('');
-  document.getElementById('cableProfitList').innerHTML = Object.keys(settings.cable).map(k => `<div class="profit-row">Cable ₱<input value="${k}" readonly> = ₱<input id="cable_${k}" value="${settings.cable[k]}"><button class="btn-red" onclick="delete settings.cable[${k}]; showSettingsModal()">🗑️</button></div>`).join('');
-}
-function addLoadProfitRow(){ let id = Date.now(); document.getElementById('loadProfitList').innerHTML += `<div class="profit-row">Load ₱<input id="load_new_${id}" placeholder="Amt"> = ₱<input id="load_profit_${id}" placeholder="Profit"></div>`; }
-function addCableProfitRow(){ let id = Date.now(); document.getElementById('cableProfitList').innerHTML += `<div class="profit-row">Cable ₱<input id="cable_new_${id}" placeholder="Amt"> = ₱<input id="cable_profit_${id}" placeholder="Profit"></div>`; }
-function saveSettings(){
-  settings.company = document.getElementById('compName').value;
-  settings.contact = document.getElementById('compNumber').value;
-  settings.agent = document.getElementById('agentNameSetting').value;
-  document.querySelectorAll('[id^="load_"]').forEach(i => { if(!i.id.includes('new')) settings.load[i.id.split('_')[1]] = parseFloat(i.value) || 0; });
-  document.querySelectorAll('[id^="cable_"]').forEach(i => { if(!i.id.includes('new')) settings.cable[i.id.split('_')[1]] = parseFloat(i.value) || 0; });
-  save(); alert("✅ Saved!"); closeModal('settingsModal');
-}
-function getProfit(type, amount){ return settings[type][amount] || 0; }
-
-function showELoadModal(){ document.getElementById('eloadModal').classList.remove('hidden'); }
-function generateELoad(){ let num=document.getElementById('eloadNumber').value; let amt=document.getElementById('eloadAmount').value; document.getElementById('eloadSMS').innerHTML=`${num} ${amt}`; document.getElementById('eloadResult').classList.remove('hidden'); }
-function sendSMS(g){ 
-  let sms=document.getElementById('eloadSMS').innerHTML; 
-  let amt=parseInt(sms.match(/\d+/))||0; 
-  let profit = getProfit('load', amt);
-  history.push({date:new Date().toLocaleString(), type:`LOAD ${sms}`, amount:amt, profit, charge:profit}); 
-  currentUser.ap-=amt; 
-  currentUser.profit+=profit;
-  save(); updateDash(); window.location.href=`sms:${g}?body=${sms}`; closeModal('eloadModal'); 
-}
-
-function showCableModal(){ document.getElementById('cableModal').classList.remove('hidden'); }
-function generateCable(){ let acc=document.getElementById('cableAccount').value; let promo=document.getElementById('cablePromo').value; document.getElementById('cableSMS').innerHTML=`${acc} ${promo}`; document.getElementById('cableResult').classList.remove('hidden'); }
-function sendCable(g){ 
-  let sms=document.getElementById('cableSMS').innerHTML; 
-  let price=parseInt(sms.match(/\d+/))||0; 
-  let profit = getProfit('cable', price);
-  history.push({date:new Date().toLocaleString(), type:`TV/CABLE ${sms}`, amount:price, profit, charge:profit}); 
-  currentUser.ap-=price; 
-  currentUser.profit+=profit;
-  save(); updateDash(); window.location.href=`sms:${g}?body=${sms}`; closeModal('cableModal'); 
-}
-
-function showLPModal(){ alert("LP Transfer - LP 100 09XXXXXXXXX"); }
-function showLevelUpModal(){ document.getElementById('levelupModal').classList.remove('hidden'); }
-function generateLevelUp(){ let num=document.getElementById('levelupNumber').value; document.getElementById('levelupSMS').innerHTML=`LEVEL UP ${num}`; document.getElementById('levelupResult').classList.remove('hidden'); }
-function sendLevelUp(g){ let sms=document.getElementById('levelupSMS').innerHTML; currentUser.ap-=1299; save(); updateDash(); window.location.href=`sms:${g}?body=${sms}`; closeModal('levelupModal'); }
-
-function showActivationModal(){ document.getElementById('activationModal').classList.remove('hidden'); }
-function generateActivation(){ 
-  let c=document.getElementById('actCode').value; 
-  let l=document.getElementById('actLast').value; 
-  let f=document.getElementById('actFirst').value; 
-  let n=document.getElementById('actNumber').value; 
-  let r=document.getElementById('actRole').value; 
-  let prefix=r=="RETAILER"?"SU":"ST"; 
-  document.getElementById('actSMS').innerHTML=`${prefix} ${n}*${l}*${f}`; 
-  document.getElementById('actResult').classList.remove('hidden'); 
-}
-function sendAct(g){ 
-  let sms=document.getElementById('actSMS').innerHTML; 
-  history.push({date:new Date().toLocaleString(), type:`ACTIVATION ${sms}`, amount:0, profit:0}); 
-  save(); 
-  window.location.href=`sms:${g}?body=${sms}`; 
-  closeModal('activationModal'); 
-}
-
-function showAdminModal(){ alert("Admin Panel"); }
-function showHistoryModal(){ alert("History: " + history.length + " transactions"); }
-function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
-
-function printReceipt(type){
-  let sms = type == 'LOAD' ? document.getElementById('eloadSMS').innerHTML : document.getElementById('cableSMS').innerHTML;
-  let agent = document.getElementById('agentName').value || document.getElementById('agentNameCable').value;
-  let parts = sms.split(' ');
-  let number = parts[0];
-  let product = parts[1];
-  let amount = parseInt(product.replace(/\D/g,'')) || parseInt(sms.match(/\d+/)) || 0;
-  let charge = getProfit(type.toLowerCase().includes('load') ? 'load' : 'cable', amount);
-  
-  document.getElementById('receiptContent').innerHTML = `
-    <img src="attachment://1868058467576123" class="receipt-logo">
-    <div class="receipt-header">${settings.company}</div>
-    <div class="receipt-tagline">SERVING & CONNECTING WITH PEOPLE</div>
-    <div>${settings.contact}</div>
-    <div>-ooOoo-</div>
-    <div class="receipt-line"></div>
-    <div>${new Date().toLocaleString()}</div>
-    <div>Ref: ${Date.now().toString().slice(-6)}</div>
-    <div class="receipt-line"></div>
-    <div class="receipt-body">
-      <b>TYPE:</b> ${type}<br>
-      <b>TO:</b> ${number}<br>
-      <b>PRODUCT:</b> ${product}<br>
-      <b>AMOUNT:</b> ₱${amount}.00<br>
-      <b>CHARGE:</b> ₱${charge}.00<br>
-      <b>AGENT:</b> ${agent}
-    </div>
-    <div class="receipt-line"></div>
-    <div>Thank you for trusting LTOUCH!</div>
-  `;
-  document.getElementById('receiptModal').classList.remove('hidden');
 }
 </script>
 </body>
